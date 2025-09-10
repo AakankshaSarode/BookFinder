@@ -25,25 +25,6 @@ LLM: Ollama (local inference engine)
 
 API: Open Library Search API
 
-📂 Project Structure
-BookFinder/
-├── client/                # React frontend
-│   ├── src/
-│   │   ├── App.js
-│   │   ├── App.css
-│   │   ├── components/
-│   │   │   ├── SearchBar/
-│   │   │   ├── BookList/
-│   │   │   └── Favorites/
-│   │   └── lib/
-│   │       └── openLibrary.js
-│   └── package.json
-│
-├── server/                # Express backend
-│   ├── server.js
-│   └── package.json
-│
-└── README.md
 
 ⚙️ Installation & Setup
 1. Clone the repository
