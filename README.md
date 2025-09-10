@@ -29,10 +29,13 @@ API: Open Library Search API
 ⚙️ Installation & Setup
 1. Clone the repository
 git clone https://github.com/your-username/bookfinder.git
+
 cd bookfinder
 
-2. Setup Frontend (React)
+3. Setup Frontend (React)
+   
 cd client
+
 npm install
 
 
@@ -41,7 +44,9 @@ Run the React app:
 npm start
 
 3. Setup Backend (Express + Ollama)
+
 cd ../server
+
 npm install
 
 
