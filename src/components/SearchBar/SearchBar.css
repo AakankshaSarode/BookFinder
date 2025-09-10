@@ -1,0 +1,49 @@
+.search-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0 18px;
+}
+
+.search-input {
+  flex: 1 1 320px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d9e2ef;
+  background: var(--card);
+  color: var(--text);
+}
+
+.search-input-small {
+  width: 110px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #d9e2ef;
+  background: var(--card);
+}
+
+.search-select {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #d9e2ef;
+  background: var(--card);
+}
+
+.search-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.availability {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
