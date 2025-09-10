@@ -1,70 +1,152 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+📚 BookFinder with LLM Integration
 
-## Available Scripts
+BookFinder is a React-based web application that lets users search for books from the Open Library API, save favorites, and get AI-powered summaries/recommendations using a local LLM (via Ollama).
 
-In the project directory, you can run:
+🚀 Features
 
-### `npm start`
+🔍 Search Books by title, author, or subject
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+🖼️ View book details (cover, author, year, availability)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+📌 Save favorite books (stored locally)
 
-### `npm test`
+🤖 AI Integration: Get short summaries/recommendations for books using Ollama LLM
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+🎨 Clean UI with React + CSS + React Icons
 
-### `npm run build`
+🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Frontend: React, React Icons, CSS
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Backend: Node.js + Express
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+LLM: Ollama (local inference engine)
 
-### `npm run eject`
+API: Open Library Search API
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+📂 Project Structure
+BookFinder/
+├── client/                # React frontend
+│   ├── src/
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   ├── components/
+│   │   │   ├── SearchBar/
+│   │   │   ├── BookList/
+│   │   │   └── Favorites/
+│   │   └── lib/
+│   │       └── openLibrary.js
+│   └── package.json
+│
+├── server/                # Express backend
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+⚙️ Installation & Setup
+1. Clone the repository
+git clone https://github.com/your-username/bookfinder.git
+cd bookfinder
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. Setup Frontend (React)
+cd client
+npm install
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-## Learn More
+Run the React app:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+npm start
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. Setup Backend (Express + Ollama)
+cd ../server
+npm install
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Run backend server:
 
-### Analyzing the Bundle Size
+node server.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
 
-### Making a Progressive Web App
+By default, it runs on http://localhost:3001
+.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+4. Setup Ollama (LLM Engine)
 
-### Advanced Configuration
+Install Ollama → Download here
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Start Ollama service (it usually auto-starts):
 
-### Deployment
+ollama serve
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-### `npm run build` fails to minify
+Pull a model:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Since llama3 is heavy (needs >4.6GB RAM), use a lighter one:
+
+ollama pull mistral
+
+
+Test the model:
+
+ollama run mistral
+
+5. Connect Backend with Ollama
+
+Your server.js calls Ollama API at:
+
+http://localhost:11434/api/generate
+
+
+Example request from backend:
+
+const response = await fetch("http://localhost:11434/api/generate", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    model: "mistral",   // or llama2, depending on what you pulled
+    prompt: `Summarize the book: ${title}`,
+  }),
+});
+
+▶️ Running the Project
+
+Start Ollama service (runs in background)
+
+Run Backend
+
+cd server
+node server.js
+
+
+Run Frontend
+
+cd client
+npm start
+
+
+Open browser → http://localhost:3000
+
+🧪 Example Commands
+
+Search book: type "Harry Potter" in search bar → results appear
+
+Save book: click 📌 icon to add to favorites
+
+Get AI summary: backend requests Ollama with book title and shows LLM response
+
+⚠️ Common Issues
+
+Port already in use (11434)
+
+Ollama is already running. No need to run ollama serve twice.
+
+Model memory error
+
+If llama3 fails due to RAM, use smaller models like mistral or llama2.
+
+Cannot GET /
+
+Make sure both frontend (npm start) and backend (node server.js) are running.
+
